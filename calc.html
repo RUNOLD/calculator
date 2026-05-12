@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Calculator UI</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff4f9b,#ff5f7f);
+    }
+
+    #calculator{
+      width:420px;
+      height:520px;
+      background:#e9dcff;
+      border-radius:14px;
+      padding:20px;
+      box-shadow:
+      0 0 20px rgba(255,255,255,0.4),
+      0 10px 30px rgba(0,0,0,0.15);
+
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    #top{
+      display:flex;
+      gap:12px;
+    }
+
+    #mini-screen1, #mini-screen2{
+      flex:1;
+      height:45px;
+      background:#d9caf7;
+      border:2px solid #c3b0ef;
+      border-radius:6px;
+    }
+
+    #main{
+      flex:1;
+      display:flex;
+      gap:16px;
+    }
+
+    /* LEFT BUTTONS */
+    #operators{
+      width:80px;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+    }
+
+    #operators button{
+      border:none;
+      background:#efe6ff;
+      border:2px solid #bda8ef;
+      border-radius:8px;
+      font-size:22px;
+      cursor:pointer;
+      transition:0.2s;
+      color:#4b3f72;
+      font-weight:bold;
+    }
+
+    #operators button:hover{
+      transform:scale(1.03);
+      background:#dac6ff;
+    }
+
+    /* RIGHT SCREEN */
+    #screen{
+      flex:1;
+      background:#f4eeff;
+      border:2px solid #c3b0ef;
+      border-radius:8px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    #result{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      font-size:42px;
+      color:#55447d;
+    }
+
+    #bottom-text{
+      position:absolute;
+      bottom:18px;
+      right:20px;
+      font-size:14px;
+      color:#8876b7;
+      letter-spacing:2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="calculator">
+
+    <!-- top display -->
+    <div id="top">
+      <input type="number" id="mini-screen1"></input>
+      <input type="number" id="mini-screen2"></input>
+    </div>
+
+    <!-- main area -->
+    <div id="main">
+
+      <!-- operator buttons -->
+      <div id="operators">
+        <button onclick="add()">+</button>
+        <button onclick="multiply()">×</button>
+        <button onclick="divide()">/</button>
+        <button onclick="subtract()">-</button>
+
+        <!-- Added buttons -->
+        <button onclick="modulo()">%</button>
+        <button onclick="power()">^</button>
+      </div>
+
+      <!-- big screen -->
+      <div id="screen">
+        <div id="result">0</div>
+
+        <div id="bottom-text">
+          CALC
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+<script>
+    let miniScreen1 = document.getElementById('mini-screen1')
+    let miniScreen2 = document.getElementById('mini-screen2')
+    let solution = document.getElementById('result')
+    console.log(typeof miniScreen1);
+    
+    
+    
+
+  function add() {
+    let miniScreen11 = Number(miniScreen1.value);
+    let miniScreen21 = Number(miniScreen2.value);
+    console.log(miniScreen11, miniScreen21);
+    // miniScreen1 = parseFloat("miniScreen1.value");
+    // miniScreen2 = parseFloat("miniScreen2.value");
+   
+    let result = miniScreen11 + miniScreen21;
+    console.log(result);
+    
+    solution.innerHTML = result;
+  }
+
+  function subtract() {
+    let miniScreen11 = Number(miniScreen1.value);
+    let miniScreen21 = Number(miniScreen2.value);
+    console.log(miniScreen11, miniScreen21);
+    // miniScreen1 = parseFloat("miniScreen1.value");
+    // miniScreen2 = parseFloat("miniScreen2.value");
+   
+    let result = miniScreen11 - miniScreen21;
+    console.log(result);
+    
+    solution.innerHTML = result;
+  }
+
+  function multiply() {
+    let miniScreen11 = Number(miniScreen1.value);
+    let miniScreen21 = Number(miniScreen2.value);
+    console.log(miniScreen11, miniScreen21);
+    // miniScreen1 = parseFloat("miniScreen1.value");
+    // miniScreen2 = parseFloat("miniScreen2.value");
+   
+    let result = miniScreen11 * miniScreen21;
+    console.log(result);
+    
+    solution.innerHTML = result;
+  }
+
+   function divide() {
+    let miniScreen11 = Number(miniScreen1.value);
+    let miniScreen21 = Number(miniScreen2.value);
+    console.log(miniScreen11, miniScreen21);
+    // miniScreen1 = parseFloat("miniScreen1.value");
+    // miniScreen2 = parseFloat("miniScreen2.value");
+   
+    let result = miniScreen11 / miniScreen21;
+    console.log(result);
+    
+    solution.innerHTML = result;
+  }
+
+  function modulo() {
+    let miniScreen11 = Number(miniScreen1.value);
+    let miniScreen21 = Number(miniScreen2.value);
+    console.log(miniScreen11, miniScreen21);
+    // miniScreen1 = parseFloat("miniScreen1.value");
+    // miniScreen2 = parseFloat("miniScreen2.value");
+   
+    let result = miniScreen11 % miniScreen21;
+    console.log(result);
+    
+    solution.innerHTML = result;
+  }
+
+  function power() {
+    let miniScreen11 = Number(miniScreen1.value);
+    let miniScreen21 = Number(miniScreen2.value);
+    console.log(miniScreen11, miniScreen21);
+    // miniScreen1 = parseFloat("miniScreen1.value");
+    // miniScreen2 = parseFloat("miniScreen2.value");
+   
+    let result = Math.pow(miniScreen11, miniScreen21);
+    console.log(result);
+    
+    solution.innerHTML = result;
+  }
+</script>
+</html>
